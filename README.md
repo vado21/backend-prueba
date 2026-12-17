@@ -15,6 +15,10 @@ npm install
 
 npm test
 
+## Última fase estable alcanzada
+
+Fase 2 completada y testeada. Fase 3 no implementada.
+
 ## Fases implementadas
 
 ### Fase 1: getActiveLeafPaths(structure)
@@ -55,6 +59,10 @@ findCategoryById(structure, 5);
 //   isLeaf: true
 // }
 
+Comportamiento ante casos no encontrados: retorna null si el ID no existe.
+
+La búsqueda no filtra por active: encuentra el nodo aunque esté inactivo.
+
 ## Decisiones técnicas
 
 - Recursión (DFS) para recorrer el árbol: enfoque natural para estructuras jerárquicas y código legible.
@@ -69,8 +77,10 @@ findCategoryById(structure, 5);
 
 - La estructura de entrada es válida en Fase 1 y Fase 2 (según la especificación).
 - Los IDs son únicos en la estructura de ejemplo.
+- depth de la raíz = 0 y parentId de la raíz = null.
+- path incluye el nombre de la raíz.
 
-## Qué no se implementó / próximos pasos
+## Manejo de errores
 
-- Fases 3+ (validación de estructuras inválidas, nodos nulos, IDs duplicados, referencias circulares, estructuras profundas).
-- Si se avanza a Fase 3, se planea validar node y subcategories, usar un Set de nodos visitados para detectar referencias circulares, y considerar recorrido iterativo con stack explícito para evitar stack overflow.
+- Fase 1: asume estructura válida según especificación. No valida nodos nulos ni subcategories inválidas.
+- Fase 2: retorna null si el ID no se encuentra. No valida nodos nulos ni subcategories inválidas.
